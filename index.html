@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="古诗文默写器">
+  <title>初一语文期末古诗文默写器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">初一语文 · 期末冲刺</p>
+      <h1>古诗文默写器</h1>
+      <p class="subtitle">本工具只在浏览器本地保存数据，不登录、不上传。</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="home" class="panel hero-panel">
+      <div class="stats-grid" aria-label="复习统计">
+        <article><strong id="statWorks">0</strong><span>篇目</span></article>
+        <article><strong id="statWrongSentences">0</strong><span>易错句</span></article>
+        <article><strong id="statWrongWords">0</strong><span>错词</span></article>
+      </div>
+      <div class="advice-card">
+        <h2>今日建议</h2>
+        <ol>
+          <li>先背易错句</li>
+          <li>再练文言词</li>
+          <li>最后随机默写一篇</li>
+        </ol>
+      </div>
+      <div class="focus-card">
+        <h2>今日重点复习句</h2>
+        <div id="todayFocus" class="empty-state">还没有易错句。练习时可以把句子标记为“易错句”。</div>
+      </div>
+      <nav class="action-grid" aria-label="主要功能">
+        <button class="primary" data-view="workForm">添加篇目</button>
+        <button class="primary" data-view="practice">开始默写</button>
+        <button data-view="wrongSentences">易错句复习</button>
+        <button data-view="wordCards">文言词卡片</button>
+        <button id="exportBtn">导出备份</button>
+        <label class="button-like" for="importFile">导入备份</label>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </nav>
+    </section>
+
+    <section id="workForm" class="panel view hidden">
+      <div class="section-title"><h2 id="workFormTitle">添加篇目</h2><button class="ghost" data-view="home">返回首页</button></div>
+      <form id="poemForm" class="stacked-form">
+        <input type="hidden" id="workId">
+        <label>标题<input id="title" required placeholder="如：观沧海"></label>
+        <label>作者<input id="author" placeholder="如：曹操"></label>
+        <label>原文<textarea id="content" required rows="8" placeholder="每句可用换行或标点分隔"></textarea></label>
+        <label>注释<textarea id="notes" rows="4"></textarea></label>
+        <label>译文<textarea id="translation" rows="4"></textarea></label>
+        <label>标签<input id="tags" placeholder="古诗、课内必背、易错"></label>
+        <button class="primary" type="submit">保存篇目</button>
+      </form>
+    </section>
+
+    <section id="practice" class="panel view hidden">
+      <div class="section-title"><h2>开始默写</h2><button class="ghost" data-view="home">返回首页</button></div>
+      <input id="searchWorks" class="search" placeholder="按标题搜索篇目">
+      <div id="worksList" class="card-list"></div>
+      <article id="practiceArea" class="practice-area hidden"></article>
+    </section>
+
+    <section id="wrongSentences" class="panel view hidden">
+      <div class="section-title"><h2>易错句复习</h2><button class="ghost" data-view="home">返回首页</button></div>
+      <div id="wrongSentenceList" class="card-list"></div>
+    </section>
+
+    <section id="wordCards" class="panel view hidden">
+      <div class="section-title"><h2>文言词语卡片</h2><button class="ghost" data-view="home">返回首页</button></div>
+      <form id="wordForm" class="inline-form">
+        <input id="word" required placeholder="词语">
+        <input id="meaning" required placeholder="解释">
+        <input id="sourceSentence" placeholder="所在原句">
+        <input id="sourceWork" placeholder="篇目">
+        <button class="primary" type="submit">添加词语</button>
+      </form>
+      <div class="mode-row">
+        <button id="wordToMeaning" class="primary">看词语想解释</button>
+        <button id="meaningToWord">看解释想词语</button>
+      </div>
+      <article id="wordPractice" class="practice-area"></article>
+      <h3>错词列表</h3>
+      <div id="wrongWordList" class="card-list"></div>
+      <h3>全部词语</h3>
+      <div id="wordList" class="card-list"></div>
+    </section>
+  </main>
+
+  <template id="emptyTemplate"><p class="empty-state">暂无内容。</p></template>
+  <script src="app.js"></script>
+</body>
+</html>
